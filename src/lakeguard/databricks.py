@@ -8,6 +8,7 @@ Spark session when one is available.
 
 from __future__ import annotations
 
+import hashlib
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -34,6 +35,58 @@ def sandbox_table_name(source: str, catalog: str, schema: str) -> str:
     return sandbox_name(source, catalog, schema)
 
 
+def content_checksum_sql(logical: str, columns: list[str]) -> str:
+    """Spark SQL for an order-independent SHA-256 of row content.
+
+    The digest is ``sha2(schema + '|' + sorted row hashes, 256)``. Column
+    names are sorted. A null becomes the sentinel ``0`` and any other value
+    becomes ``1`` plus its string form, so nulls do not collide with text.
+    ``sort_array(collect_list(...))`` keeps duplicate rows and ignores row
+    order. An empty table folds to an empty hash list, which is the schema
+    alone.
+    """
+
+    ordered = _sorted_column_names(columns)
+    schema = ",".join(ordered)
+    pieces: list[str] = []
+    for name in ordered:
+        ident = _spark_quote_ident(name)
+        encoded = f"CASE WHEN {ident} IS NULL THEN '0' ELSE concat('1', CAST({ident} AS STRING)) END"
+        pieces.append(f"sha2(concat({_spark_string_literal(name + '=')}, {encoded}), 256)")
+    if pieces:
+        row_hash = "sha2(concat_ws(',', " + ", ".join(pieces) + "), 256)"
+        folded = f"coalesce(concat_ws(',', sort_array(collect_list({row_hash}))), '')"
+    else:
+        folded = "''"
+    return (
+        "SELECT sha2(concat("
+        + _spark_string_literal(schema)
+        + ", '|', "
+        + folded
+        + "), 256) AS checksum FROM "
+        + logical
+    )
+
+
+def empty_content_checksum(columns: list[str]) -> str:
+    """Digest used when the aggregate returns no row, matching an empty table."""
+
+    schema = ",".join(_sorted_column_names(columns))
+    return hashlib.sha256(f"{schema}|".encode()).hexdigest()
+
+
+def _sorted_column_names(columns: list[str]) -> list[str]:
+    return sorted(columns, key=lambda name: (name.lower(), name))
+
+
+def _spark_string_literal(value: str) -> str:
+    return "'" + value.replace("'", "''") + "'"
+
+
+def _spark_quote_ident(name: str) -> str:
+    return "`" + name.replace("`", "``") + "`"
+
+
 @dataclass
 class SparkSessionEngine:
     """Delta-aware engine backed by a Spark session.
@@ -55,9 +108,9 @@ class SparkSessionEngine:
         if rename is not None:
             from lakeguard.sqlutil import retarget_sql
 
-            statement = retarget_sql(sql, rename if not isinstance(rename, dict) else (
-                lambda name: rename.get(name, name)
-            ))
+            statement = retarget_sql(
+                sql, rename if not isinstance(rename, dict) else (lambda name: rename.get(name, name))
+            )
         self._sql(statement)
 
     def exists(self, logical: str) -> bool:
@@ -93,9 +146,7 @@ class SparkSessionEngine:
     def duplicate_count(self, logical: str, columns: list[str]) -> int:
         listed = ", ".join(columns)
         value = self.fetch_scalar(
-            "SELECT COUNT(*) FROM ("
-            f"SELECT {listed} FROM {logical} GROUP BY {listed} HAVING COUNT(*) > 1"
-            ")"
+            f"SELECT COUNT(*) FROM (SELECT {listed} FROM {logical} GROUP BY {listed} HAVING COUNT(*) > 1)"
         )
         return int(value or 0)
 
@@ -119,11 +170,23 @@ class SparkSessionEngine:
         return _field(row[0], None, 0)
 
     def checksum(self, logical: str) -> str:
+        """Order-independent SHA-256 of the table's row content.
+
+        Column names are sorted, so physical order does not change the
+        digest. Each row is hashed from those columns. Nulls use a sentinel
+        that cannot collide with a string value. Spark sorts the row hashes
+        before the final SHA-256, so row order does not matter and duplicate
+        rows stay visible. An empty table hashes the schema alone. A missing
+        table returns ``missing``.
+        """
+
         if not self.exists(logical):
             return "missing"
-        count = self.row_count(logical)
-        cols = ",".join(column.name for column in self.columns(logical))
-        return f"{cols}:{count}"
+        columns = [column.name for column in self.columns(logical)]
+        value = self.fetch_scalar(content_checksum_sql(logical, columns))
+        if value is None:
+            return empty_content_checksum(columns)
+        return str(value)
 
     def clone_table(self, source: str, destination: str) -> None:
         self._sql(create_sandbox_schema_sql(self.sandbox_catalog, self.sandbox_schema))

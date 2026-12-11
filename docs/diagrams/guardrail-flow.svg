@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
   <title id="title">LakeGuard guardrail flow</title>
-  <desc id="desc">A proposal is parsed, scored for blast radius, snapshotted, dry-run in a sandbox, checked against contracts, then applied, blocked, or rolled back. Every path writes an audit record.</desc>
+  <desc id="desc">A proposal is parsed, checked for blast radius, then dry-run in a sandbox. A snapshot is taken only when the run applies. The target write is followed by a post-check. Failures block or restore the snapshot. Every path writes an audit record.</desc>
   <defs>
     <marker id="flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1.2 L 9 5 L 0 8.8 Z" fill="#334155"/>
@@ -9,80 +9,86 @@
       <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#0f172a" flood-opacity="0.08"/>
     </filter>
   </defs>
-  <rect width="1200" height="560" fill="#f8fafc"/>
+  <rect width="1200" height="620" fill="#f8fafc"/>
   <rect width="1200" height="72" fill="#0f172a"/>
   <text x="36" y="34" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="24" font-weight="700">Guardrail flow</text>
-  <text x="36" y="56" fill="#cbd5e1" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">Block early when the blast radius is too high. Roll back when the post-check fails.</text>
+  <text x="36" y="56" fill="#cbd5e1" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">Parse, static blast, sandbox contracts, then snapshot only if the run applies.</text>
 
   <g font-family="Segoe UI, Helvetica, Arial, sans-serif" filter="url(#card)">
-    <rect x="36" y="104" width="150" height="72" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
-    <text x="54" y="136" fill="#0f172a" font-size="15" font-weight="700">1. Propose</text>
-    <text x="54" y="156" fill="#475569" font-size="12">SQL or PySpark</text>
+    <rect x="24" y="96" width="140" height="78" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="40" y="128" fill="#0f172a" font-size="15" font-weight="700">1. Propose</text>
+    <text x="40" y="150" fill="#475569" font-size="12">SQL or PySpark</text>
 
-    <rect x="230" y="104" width="150" height="72" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
-    <text x="248" y="136" fill="#0f172a" font-size="15" font-weight="700">2. Parse</text>
-    <text x="248" y="156" fill="#475569" font-size="12">sqlglot AST</text>
+    <rect x="188" y="96" width="140" height="78" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="204" y="128" fill="#0f172a" font-size="15" font-weight="700">2. Parse</text>
+    <text x="204" y="150" fill="#475569" font-size="12">sqlglot AST</text>
 
-    <rect x="424" y="104" width="170" height="72" rx="12" fill="#eef2ff" stroke="#1d4ed8"/>
-    <text x="442" y="136" fill="#1e3a8a" font-size="15" font-weight="700">3. Blast radius</text>
-    <text x="442" y="156" fill="#475569" font-size="12">DDL, overwrite, PII</text>
+    <rect x="352" y="96" width="168" height="78" rx="12" fill="#eef2ff" stroke="#1d4ed8"/>
+    <text x="368" y="128" fill="#1e3a8a" font-size="15" font-weight="700">3. Blast radius</text>
+    <text x="368" y="150" fill="#475569" font-size="12">Static gate</text>
 
-    <rect x="638" y="104" width="160" height="72" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
-    <text x="656" y="136" fill="#0f172a" font-size="15" font-weight="700">4. Snapshot</text>
-    <text x="656" y="156" fill="#475569" font-size="12">Pre-mutation version</text>
+    <rect x="544" y="96" width="196" height="78" rx="12" fill="#eef2ff" stroke="#1d4ed8"/>
+    <text x="560" y="128" fill="#1e3a8a" font-size="15" font-weight="700">4. Sandbox</text>
+    <text x="560" y="150" fill="#475569" font-size="12">Clone, then contracts</text>
 
-    <rect x="842" y="104" width="160" height="72" rx="12" fill="#eef2ff" stroke="#1d4ed8"/>
-    <text x="860" y="136" fill="#1e3a8a" font-size="15" font-weight="700">5. Sandbox</text>
-    <text x="860" y="156" fill="#475569" font-size="12">Clone, then dry run</text>
+    <rect x="764" y="96" width="176" height="78" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="780" y="128" fill="#0f172a" font-size="15" font-weight="700">5. Snapshot</text>
+    <text x="780" y="150" fill="#475569" font-size="12">Only when applying</text>
 
-    <rect x="1046" y="104" width="122" height="72" rx="12" fill="#eef2ff" stroke="#1d4ed8"/>
-    <text x="1062" y="136" fill="#1e3a8a" font-size="15" font-weight="700">6. Contract</text>
-    <text x="1062" y="156" fill="#475569" font-size="12">Post state</text>
+    <rect x="964" y="96" width="212" height="78" rx="12" fill="#ecfdf5" stroke="#059669"/>
+    <text x="980" y="128" fill="#065f46" font-size="15" font-weight="700">6. Apply</text>
+    <text x="980" y="150" fill="#475569" font-size="12">Write, then post-check</text>
   </g>
 
   <g stroke="#334155" stroke-width="1.5" fill="none" marker-end="url(#flow)">
-    <line x1="186" y1="140" x2="224" y2="140"/>
-    <line x1="380" y1="140" x2="418" y2="140"/>
-    <line x1="594" y1="140" x2="632" y2="140"/>
-    <line x1="798" y1="140" x2="836" y2="140"/>
-    <line x1="1002" y1="140" x2="1040" y2="140"/>
+    <line x1="164" y1="135" x2="182" y2="135"/>
+    <line x1="328" y1="135" x2="346" y2="135"/>
+    <line x1="520" y1="135" x2="538" y2="135"/>
+    <line x1="740" y1="135" x2="758" y2="135"/>
+    <line x1="940" y1="135" x2="958" y2="135"/>
   </g>
 
   <g font-family="Segoe UI, Helvetica, Arial, sans-serif" filter="url(#card)">
-    <rect x="230" y="300" width="180" height="88" rx="12" fill="#fef2f2" stroke="#fecaca"/>
-    <text x="248" y="334" fill="#991b1b" font-size="15" font-weight="700">Block</text>
-    <text x="248" y="356" fill="#7f1d1d" font-size="12">Target is unchanged.</text>
-    <text x="248" y="374" fill="#7f1d1d" font-size="12">No snapshot restore needed.</text>
+    <rect x="24" y="292" width="250" height="100" rx="12" fill="#fef2f2" stroke="#fecaca"/>
+    <text x="40" y="328" fill="#991b1b" font-size="15" font-weight="700">Block</text>
+    <text x="40" y="352" fill="#7f1d1d" font-size="12">Static or sandbox failure.</text>
+    <text x="40" y="372" fill="#7f1d1d" font-size="12">No snapshot is taken.</text>
 
-    <rect x="470" y="300" width="190" height="88" rx="12" fill="#ecfdf5" stroke="#a7f3d0"/>
-    <text x="488" y="334" fill="#065f46" font-size="15" font-weight="700">Apply</text>
-    <text x="488" y="356" fill="#065f46" font-size="12">Write the target table.</text>
-    <text x="488" y="374" fill="#065f46" font-size="12">Re-check the contract.</text>
+    <rect x="310" y="292" width="250" height="100" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="326" y="328" fill="#0f172a" font-size="15" font-weight="700">Check only</text>
+    <text x="326" y="352" fill="#475569" font-size="12">Stops after the sandbox.</text>
+    <text x="326" y="372" fill="#475569" font-size="12">Target is not modified.</text>
 
-    <rect x="720" y="300" width="210" height="88" rx="12" fill="#fff7ed" stroke="#fdba74"/>
-    <text x="738" y="334" fill="#9a3412" font-size="15" font-weight="700">Rollback</text>
-    <text x="738" y="356" fill="#9a3412" font-size="12">Contract failed after the write.</text>
-    <text x="738" y="374" fill="#9a3412" font-size="12">RESTORE to the snapshot.</text>
+    <rect x="596" y="292" width="270" height="100" rx="12" fill="#fff7ed" stroke="#fdba74"/>
+    <text x="612" y="328" fill="#9a3412" font-size="15" font-weight="700">Rollback</text>
+    <text x="612" y="352" fill="#9a3412" font-size="12">Exec failure, or post-check</text>
+    <text x="612" y="372" fill="#9a3412" font-size="12">failure with rollback on.</text>
 
-    <rect x="980" y="300" width="184" height="88" rx="12" fill="#0f172a"/>
-    <text x="998" y="334" fill="#f8fafc" font-size="15" font-weight="700">Audit</text>
-    <text x="998" y="356" fill="#cbd5e1" font-size="12">JSONL and Markdown.</text>
-    <text x="998" y="374" fill="#cbd5e1" font-size="12">Optional MLflow span.</text>
+    <rect x="902" y="292" width="274" height="100" rx="12" fill="#0f172a"/>
+    <text x="918" y="328" fill="#f8fafc" font-size="15" font-weight="700">Audit</text>
+    <text x="918" y="352" fill="#cbd5e1" font-size="12">JSONL and Markdown.</text>
+    <text x="918" y="372" fill="#cbd5e1" font-size="12">Optional MLflow span.</text>
   </g>
 
   <g stroke="#334155" stroke-width="1.5" fill="none" marker-end="url(#flow)">
-    <path d="M 509 176 L 509 220 L 320 220 L 320 294"/>
-    <path d="M 922 176 L 922 250 L 565 250 L 565 294"/>
-    <path d="M 660 388 L 714 388"/>
-    <path d="M 930 344 L 974 344"/>
-    <path d="M 320 388 L 320 430 L 1072 430 L 1072 394"/>
+    <path d="M 436 174 L 436 230 L 149 230 L 149 286"/>
+    <path d="M 642 174 L 642 250 L 149 250 L 149 286"/>
+    <path d="M 740 135 L 740 214 L 435 214 L 435 286"/>
+    <path d="M 1070 174 L 1070 248 L 731 248 L 731 286"/>
+    <path d="M 1120 174 L 1120 286"/>
+    <path d="M 149 392 L 149 460 L 1039 460 L 1039 398"/>
+    <path d="M 435 392 L 435 440 L 1039 440 L 1039 398"/>
+    <path d="M 866 342 L 896 342"/>
   </g>
 
   <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" fill="#475569">
-    <text x="332" y="212">Static fail</text>
-    <text x="700" y="242">Sandbox or contract fail</text>
-    <text x="668" y="378">Post-check fail</text>
-    <text x="250" y="470">Every path above ends in the audit trail: intent, diff, verdicts, blast radius, outcome, rollback SQL.</text>
-    <text x="250" y="492">A passing sandbox still snapshots the target before apply, so a later invariant failure can roll back.</text>
+    <text x="168" y="222">Static fail</text>
+    <text x="168" y="242">Dry-run fail</text>
+    <text x="748" y="206">check</text>
+    <text x="760" y="240">Exec or post-check fail</text>
+    <text x="1130" y="230">Pass</text>
+    <text x="24" y="510">Every path ends in the audit trail: intent, before/after proposal, verdicts, blast radius, outcome, rollback SQL.</text>
+    <text x="24" y="534">Snapshot runs after the sandbox gate and only when the run applies, so a later invariant failure can restore that version.</text>
+    <text x="24" y="558">A failed post-check with rollback disabled is blocked and the write stays. A disabled sandbox skips step 4 and continues at the snapshot.</text>
   </g>
 </svg>

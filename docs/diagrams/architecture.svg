@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
   <title id="title">LakeGuard architecture</title>
-  <desc id="desc">Agent SQL and PySpark pass through five guardrails before a write reaches the local engine or Databricks Delta Lake.</desc>
+  <desc id="desc">Agent SQL and PySpark pass through blast radius, a sandbox contract check, a snapshot taken only when applying, a post-write contract check, and an audit record. Rollback restores that snapshot when the write or the post-check fails.</desc>
   <defs>
     <filter id="shadow" x="-8%" y="-8%" width="116%" height="120%">
       <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.08"/>
@@ -12,7 +12,7 @@
   <rect width="1200" height="680" fill="#f8fafc"/>
   <rect width="1200" height="78" fill="#0f172a"/>
   <text x="36" y="36" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700">LakeGuard architecture</text>
-  <text x="36" y="60" fill="#cbd5e1" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">Five guardrails between an agent proposal and the lakehouse</text>
+  <text x="36" y="60" fill="#cbd5e1" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">Run order: blast, sandbox, snapshot, post-check, then audit</text>
 
   <g filter="url(#shadow)">
     <rect x="32" y="110" width="240" height="470" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
@@ -52,32 +52,32 @@
   <g filter="url(#shadow)">
     <rect x="634" y="110" width="280" height="470" rx="14" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
   </g>
-  <text x="654" y="146" fill="#1e3a8a" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700">Five guardrails</text>
-  <text x="654" y="168" fill="#475569" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">Each one records a verdict</text>
+  <text x="654" y="146" fill="#1e3a8a" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700">Run order</text>
+  <text x="654" y="168" fill="#475569" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">Steps inside LakeGuard.run</text>
   <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1e293b">
     <rect x="654" y="190" width="240" height="58" rx="10" fill="#eef2ff" stroke="#c7d2fe"/>
     <circle cx="678" cy="219" r="12" fill="#1d4ed8"/>
     <text x="678" y="223" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">1</text>
-    <text x="700" y="216" font-weight="650">Schema contracts</text>
-    <text x="700" y="234" fill="#475569" font-size="11">Columns, nulls, keys, drift</text>
+    <text x="700" y="216" font-weight="650">Blast radius</text>
+    <text x="700" y="234" fill="#475569" font-size="11">Static gate, before any clone</text>
 
     <rect x="654" y="258" width="240" height="58" rx="10" fill="#eef2ff" stroke="#c7d2fe"/>
     <circle cx="678" cy="287" r="12" fill="#1d4ed8"/>
     <text x="678" y="291" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">2</text>
     <text x="700" y="284" font-weight="650">Sandbox dry run</text>
-    <text x="700" y="302" fill="#475569" font-size="11">Local clone or UC schema</text>
+    <text x="700" y="302" fill="#475569" font-size="11">Clone, then contract check</text>
 
     <rect x="654" y="326" width="240" height="58" rx="10" fill="#eef2ff" stroke="#c7d2fe"/>
     <circle cx="678" cy="355" r="12" fill="#1d4ed8"/>
     <text x="678" y="359" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">3</text>
-    <text x="700" y="352" font-weight="650">Blast radius</text>
-    <text x="700" y="370" fill="#475569" font-size="11">sqlglot AST and lineage</text>
+    <text x="700" y="352" font-weight="650">Time-travel rollback</text>
+    <text x="700" y="370" fill="#475569" font-size="11">Snapshot before the write</text>
 
     <rect x="654" y="394" width="240" height="58" rx="10" fill="#eef2ff" stroke="#c7d2fe"/>
     <circle cx="678" cy="423" r="12" fill="#1d4ed8"/>
     <text x="678" y="427" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">4</text>
-    <text x="700" y="420" font-weight="650">Time-travel rollback</text>
-    <text x="700" y="438" fill="#475569" font-size="11">Snapshot, then RESTORE</text>
+    <text x="700" y="420" font-weight="650">Schema contracts</text>
+    <text x="700" y="438" fill="#475569" font-size="11">Post-check after the write</text>
 
     <rect x="654" y="462" width="240" height="58" rx="10" fill="#eef2ff" stroke="#c7d2fe"/>
     <circle cx="678" cy="491" r="12" fill="#1d4ed8"/>

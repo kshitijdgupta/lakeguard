@@ -166,7 +166,12 @@ def is_null_literal(expression: exp.Expression | None) -> bool:
 
 
 def statement_diff(statement: str) -> str:
-    lines = ["--- target (before mutation)", "+++ proposal"]
-    for line in statement.strip().splitlines() or [statement.strip()]:
-        lines.append(f"+ {line}")
-    return "\n".join(lines)
+    """Before/after text for an audit record.
+
+    The harness does not keep a previous statement body. A unified diff
+    against that empty before-image would mark every proposal line with
+    ``+``. Show the proposal as the after side instead.
+    """
+
+    body = statement.strip() or "(empty)"
+    return f"before: (no previous statement)\nafter:\n{body}"

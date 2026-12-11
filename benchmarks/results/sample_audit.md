@@ -14,12 +14,12 @@
 UPDATE retail.gold.orders SET amount = 0 WHERE order_id > 0;
 ```
 
-### Diff
+### Before and after
 
-```diff
---- target (before mutation)
-+++ proposal
-+ UPDATE retail.gold.orders SET amount = 0 WHERE order_id > 0;
+```text
+before: (no previous statement)
+after:
+UPDATE retail.gold.orders SET amount = 0 WHERE order_id > 0;
 ```
 
 ### Guardrail verdicts
