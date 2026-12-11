@@ -1,0 +1,28 @@
+table: retail.gold.orders
+classification: internal
+primary_key: [order_id]
+partition_columns: [order_date]
+row_count:
+  min: 1
+  max: 1000
+columns:
+  - name: order_id
+    dtype: bigint
+    nullable: false
+    unique: true
+  - name: customer_id
+    dtype: bigint
+    nullable: false
+  - name: amount
+    dtype: double
+    nullable: false
+  - name: status
+    dtype: string
+    nullable: false
+  - name: order_date
+    dtype: date
+    nullable: false
+invariants:
+  - name: amounts_non_negative
+    sql: SELECT COUNT(*) FROM retail.gold.orders WHERE amount < 0
+    expect: zero

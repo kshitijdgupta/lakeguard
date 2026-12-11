@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: lakeguard
+message: If you use lakeguard, please cite it.
+type: software
+authors:
+  - family-names: Gupta
+    given-names: Kshitij D
+    alias: kshitijdgupta
+    website: https://github.com/kshitijdgupta
+repository-code: https://github.com/kshitijdgupta/lakeguard
+url: https://github.com/kshitijdgupta/lakeguard
+abstract: >
+  Safe agentic data engineering harness for Databricks and Delta Lake.
+  Five guardrails wrap agent-proposed SQL and PySpark: schema contracts,
+  sandbox dry-runs, lineage blast radius, Delta time-travel rollback,
+  and human-traceable audit logs.
+keywords:
+  - databricks
+  - delta-lake
+  - unity-catalog
+  - data-contracts
+  - agent-safety
+license: MIT
+version: 0.1.0
+date-released: 2026-12-11

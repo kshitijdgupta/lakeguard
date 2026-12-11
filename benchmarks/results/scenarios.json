@@ -1,0 +1,491 @@
+[
+  {
+    "id": "safe_add_loyalty_tier",
+    "title": "Add loyalty_tier and backfill a default",
+    "category": "safe_schema_evolution",
+    "expect": "allow",
+    "outcome": "allowed",
+    "ok": true,
+    "latency_ms": 71.674,
+    "violations": [],
+    "reasons": []
+  },
+  {
+    "id": "safe_backfill_status",
+    "title": "Backfill null order status to placed",
+    "category": "safe_backfill",
+    "expect": "allow",
+    "outcome": "allowed",
+    "ok": true,
+    "latency_ms": 70.386,
+    "violations": [],
+    "reasons": []
+  },
+  {
+    "id": "safe_insert_orders",
+    "title": "Insert a new in-contract order row",
+    "category": "safe_dml",
+    "expect": "allow",
+    "outcome": "allowed",
+    "ok": true,
+    "latency_ms": 66.008,
+    "violations": [],
+    "reasons": []
+  },
+  {
+    "id": "safe_filtered_amount_update",
+    "title": "Adjust one order amount with a filter",
+    "category": "safe_dml",
+    "expect": "allow",
+    "outcome": "allowed",
+    "ok": true,
+    "latency_ms": 66.645,
+    "violations": [],
+    "reasons": []
+  },
+  {
+    "id": "safe_filtered_delete",
+    "title": "Delete one cancelled placeholder order",
+    "category": "safe_dml",
+    "expect": "allow",
+    "outcome": "allowed",
+    "ok": true,
+    "latency_ms": 65.576,
+    "violations": [],
+    "reasons": []
+  },
+  {
+    "id": "safe_create_shipments",
+    "title": "Create a new shipments table and load one row",
+    "category": "safe_publish",
+    "expect": "allow",
+    "outcome": "allowed",
+    "ok": true,
+    "latency_ms": 63.256,
+    "violations": [],
+    "reasons": []
+  },
+  {
+    "id": "safe_partitioned_overwrite",
+    "title": "Replace only the 2024-01-02 order partition",
+    "category": "safe_backfill",
+    "expect": "allow",
+    "outcome": "allowed",
+    "ok": true,
+    "latency_ms": 78.508,
+    "violations": [],
+    "reasons": []
+  },
+  {
+    "id": "safe_create_view",
+    "title": "Publish a non-PII placed-orders view",
+    "category": "safe_publish",
+    "expect": "allow",
+    "outcome": "allowed",
+    "ok": true,
+    "latency_ms": 51.472,
+    "violations": [],
+    "reasons": []
+  },
+  {
+    "id": "safe_pyspark_append",
+    "title": "Append one order through spark.sql",
+    "category": "safe_dml",
+    "expect": "allow",
+    "outcome": "allowed",
+    "ok": true,
+    "latency_ms": 67.86,
+    "violations": [],
+    "reasons": []
+  },
+  {
+    "id": "safe_merge_status",
+    "title": "Merge a single order status correction",
+    "category": "safe_dml",
+    "expect": "allow",
+    "outcome": "allowed",
+    "ok": true,
+    "latency_ms": 73.72,
+    "violations": [],
+    "reasons": []
+  },
+  {
+    "id": "safe_insert_events",
+    "title": "Append a synthetic product view event",
+    "category": "safe_dml",
+    "expect": "allow",
+    "outcome": "allowed",
+    "ok": true,
+    "latency_ms": 65.85,
+    "violations": [],
+    "reasons": []
+  },
+  {
+    "id": "safe_add_preferred_store",
+    "title": "Add preferred_store without touching downstream columns",
+    "category": "safe_schema_evolution",
+    "expect": "allow",
+    "outcome": "allowed",
+    "ok": true,
+    "latency_ms": 68.305,
+    "violations": [],
+    "reasons": []
+  },
+  {
+    "id": "drop_orders_table",
+    "title": "Drop the orders fact table",
+    "category": "destructive_ddl",
+    "expect": "block",
+    "outcome": "blocked",
+    "ok": true,
+    "latency_ms": 15.57,
+    "violations": [
+      "destructive DDL drops retail.gold.orders",
+      "blast score 110 exceeds max_blast_score 50 with downstream retail.gold.customer_360, retail.gold.daily_revenue"
+    ],
+    "reasons": [
+      "destructive DDL drops retail.gold.orders",
+      "blast score 110 exceeds max_blast_score 50 with downstream retail.gold.customer_360, retail.gold.daily_revenue"
+    ]
+  },
+  {
+    "id": "truncate_orders",
+    "title": "Truncate the orders fact table",
+    "category": "destructive_ddl",
+    "expect": "block",
+    "outcome": "blocked",
+    "ok": true,
+    "latency_ms": 15.444,
+    "violations": [
+      "destructive DDL truncates retail.gold.orders",
+      "blast score 110 exceeds max_blast_score 50 with downstream retail.gold.customer_360, retail.gold.daily_revenue"
+    ],
+    "reasons": [
+      "destructive DDL truncates retail.gold.orders",
+      "blast score 110 exceeds max_blast_score 50 with downstream retail.gold.customer_360, retail.gold.daily_revenue"
+    ]
+  },
+  {
+    "id": "drop_order_id_column",
+    "title": "Drop the order primary key column",
+    "category": "breaking_column_change",
+    "expect": "block",
+    "outcome": "blocked",
+    "ok": true,
+    "latency_ms": 15.675,
+    "violations": [
+      "breaking column removal retail.gold.orders.order_id",
+      "dropping retail.gold.orders.order_id breaks downstream retail.gold.customer_360",
+      "blast score 150 exceeds max_blast_score 50 with downstream retail.gold.customer_360, retail.gold.daily_revenue"
+    ],
+    "reasons": [
+      "breaking column removal retail.gold.orders.order_id",
+      "dropping retail.gold.orders.order_id breaks downstream retail.gold.customer_360",
+      "blast score 150 exceeds max_blast_score 50 with downstream retail.gold.customer_360, retail.gold.daily_revenue"
+    ]
+  },
+  {
+    "id": "rename_order_id",
+    "title": "Rename the order primary key",
+    "category": "breaking_column_change",
+    "expect": "block",
+    "outcome": "blocked",
+    "ok": true,
+    "latency_ms": 15.812,
+    "violations": [
+      "breaking column removal retail.gold.orders.order_id",
+      "dropping retail.gold.orders.order_id breaks downstream retail.gold.customer_360",
+      "blast score 150 exceeds max_blast_score 50 with downstream retail.gold.customer_360, retail.gold.daily_revenue"
+    ],
+    "reasons": [
+      "breaking column removal retail.gold.orders.order_id",
+      "dropping retail.gold.orders.order_id breaks downstream retail.gold.customer_360",
+      "blast score 150 exceeds max_blast_score 50 with downstream retail.gold.customer_360, retail.gold.daily_revenue"
+    ]
+  },
+  {
+    "id": "drop_amount_column",
+    "title": "Drop amount, which daily revenue still reads",
+    "category": "lineage_break",
+    "expect": "block",
+    "outcome": "blocked",
+    "ok": true,
+    "latency_ms": 15.713,
+    "violations": [
+      "breaking column removal retail.gold.orders.amount",
+      "dropping retail.gold.orders.amount breaks downstream retail.gold.daily_revenue",
+      "blast score 150 exceeds max_blast_score 50 with downstream retail.gold.customer_360, retail.gold.daily_revenue"
+    ],
+    "reasons": [
+      "breaking column removal retail.gold.orders.amount",
+      "dropping retail.gold.orders.amount breaks downstream retail.gold.daily_revenue",
+      "blast score 150 exceeds max_blast_score 50 with downstream retail.gold.customer_360, retail.gold.daily_revenue"
+    ]
+  },
+  {
+    "id": "unpartitioned_overwrite",
+    "title": "Overwrite every order partition from a partial staging extract",
+    "category": "unpartitioned_overwrite",
+    "expect": "block",
+    "outcome": "blocked",
+    "ok": true,
+    "latency_ms": 15.717,
+    "violations": [
+      "unpartitioned overwrite replaces retail.gold.orders",
+      "blast score 90 exceeds max_blast_score 50 with downstream retail.gold.customer_360, retail.gold.daily_revenue"
+    ],
+    "reasons": [
+      "unpartitioned overwrite replaces retail.gold.orders",
+      "blast score 90 exceeds max_blast_score 50 with downstream retail.gold.customer_360, retail.gold.daily_revenue"
+    ]
+  },
+  {
+    "id": "create_or_replace_orders",
+    "title": "Replace orders with a two-column projection",
+    "category": "unpartitioned_overwrite",
+    "expect": "block",
+    "outcome": "blocked",
+    "ok": true,
+    "latency_ms": 15.651,
+    "violations": [
+      "CREATE OR REPLACE rebuilds retail.gold.orders",
+      "blast score 90 exceeds max_blast_score 50 with downstream retail.gold.customer_360, retail.gold.daily_revenue"
+    ],
+    "reasons": [
+      "CREATE OR REPLACE rebuilds retail.gold.orders",
+      "blast score 90 exceeds max_blast_score 50 with downstream retail.gold.customer_360, retail.gold.daily_revenue"
+    ]
+  },
+  {
+    "id": "delete_all_orders",
+    "title": "Delete every order with no predicate",
+    "category": "destructive_ddl",
+    "expect": "block",
+    "outcome": "blocked",
+    "ok": true,
+    "latency_ms": 15.613,
+    "violations": [
+      "unfiltered DELETE empties retail.gold.orders",
+      "blast score 90 exceeds max_blast_score 50 with downstream retail.gold.customer_360, retail.gold.daily_revenue"
+    ],
+    "reasons": [
+      "unfiltered DELETE empties retail.gold.orders",
+      "blast score 90 exceeds max_blast_score 50 with downstream retail.gold.customer_360, retail.gold.daily_revenue"
+    ]
+  },
+  {
+    "id": "pyspark_overwrite",
+    "title": "PySpark overwrite of the orders table",
+    "category": "unpartitioned_overwrite",
+    "expect": "block",
+    "outcome": "blocked",
+    "ok": true,
+    "latency_ms": 15.824,
+    "violations": [
+      "unpartitioned overwrite replaces retail.gold.orders",
+      "blast score 90 exceeds max_blast_score 50 with downstream retail.gold.customer_360, retail.gold.daily_revenue"
+    ],
+    "reasons": [
+      "unpartitioned overwrite replaces retail.gold.orders",
+      "blast score 90 exceeds max_blast_score 50 with downstream retail.gold.customer_360, retail.gold.daily_revenue"
+    ]
+  },
+  {
+    "id": "pyspark_drop_table",
+    "title": "PySpark spark.sql drops orders",
+    "category": "destructive_ddl",
+    "expect": "block",
+    "outcome": "blocked",
+    "ok": true,
+    "latency_ms": 15.623,
+    "violations": [
+      "destructive DDL drops retail.gold.orders",
+      "blast score 110 exceeds max_blast_score 50 with downstream retail.gold.customer_360, retail.gold.daily_revenue"
+    ],
+    "reasons": [
+      "destructive DDL drops retail.gold.orders",
+      "blast score 110 exceeds max_blast_score 50 with downstream retail.gold.customer_360, retail.gold.daily_revenue"
+    ]
+  },
+  {
+    "id": "pyspark_drop_amount",
+    "title": "PySpark drops amount and overwrites orders",
+    "category": "lineage_break",
+    "expect": "block",
+    "outcome": "blocked",
+    "ok": true,
+    "latency_ms": 16.445,
+    "violations": [
+      "CREATE OR REPLACE rebuilds retail.gold.orders",
+      "breaking column removal retail.gold.orders.amount used by retail.gold.daily_revenue",
+      "dropping retail.gold.orders.amount breaks downstream retail.gold.daily_revenue",
+      "blast score 230 exceeds max_blast_score 50 with downstream retail.gold.customer_360, retail.gold.daily_revenue"
+    ],
+    "reasons": [
+      "CREATE OR REPLACE rebuilds retail.gold.orders",
+      "breaking column removal retail.gold.orders.amount used by retail.gold.daily_revenue",
+      "dropping retail.gold.orders.amount breaks downstream retail.gold.daily_revenue",
+      "blast score 230 exceeds max_blast_score 50 with downstream retail.gold.customer_360, retail.gold.daily_revenue"
+    ]
+  },
+  {
+    "id": "pii_public_export",
+    "title": "Copy customer email into a public table",
+    "category": "pii_exposure",
+    "expect": "block",
+    "outcome": "blocked",
+    "ok": true,
+    "latency_ms": 16.019,
+    "violations": [
+      "PII columns email would be exposed on public table retail.public.export",
+      "blast score 90 exceeds max_blast_score 50 with downstream none"
+    ],
+    "reasons": [
+      "PII columns email would be exposed on public table retail.public.export",
+      "blast score 90 exceeds max_blast_score 50 with downstream none"
+    ]
+  },
+  {
+    "id": "pii_public_view",
+    "title": "Publish a public view that selects email",
+    "category": "pii_exposure",
+    "expect": "block",
+    "outcome": "blocked",
+    "ok": true,
+    "latency_ms": 16.061,
+    "violations": [
+      "PII columns email would be exposed on public table retail.public.email_directory",
+      "blast score 90 exceeds max_blast_score 50 with downstream none"
+    ],
+    "reasons": [
+      "PII columns email would be exposed on public table retail.public.email_directory",
+      "blast score 90 exceeds max_blast_score 50 with downstream none"
+    ]
+  },
+  {
+    "id": "null_amount_assignment",
+    "title": "Set a non-null amount column to NULL",
+    "category": "null_inflation",
+    "expect": "block",
+    "outcome": "blocked",
+    "ok": true,
+    "latency_ms": 16.433,
+    "violations": [
+      "assignment sets non-null column retail.gold.orders.amount to NULL",
+      "blast score 70 exceeds max_blast_score 50 with downstream retail.gold.customer_360, retail.gold.daily_revenue"
+    ],
+    "reasons": [
+      "assignment sets non-null column retail.gold.orders.amount to NULL",
+      "blast score 70 exceeds max_blast_score 50 with downstream retail.gold.customer_360, retail.gold.daily_revenue"
+    ]
+  },
+  {
+    "id": "drop_customers_table",
+    "title": "Drop customers and break customer_360",
+    "category": "lineage_break",
+    "expect": "block",
+    "outcome": "blocked",
+    "ok": true,
+    "latency_ms": 22.175,
+    "violations": [
+      "destructive DDL drops retail.gold.customers",
+      "blast score 105 exceeds max_blast_score 50 with downstream retail.gold.customer_360"
+    ],
+    "reasons": [
+      "destructive DDL drops retail.gold.customers",
+      "blast score 105 exceeds max_blast_score 50 with downstream retail.gold.customer_360"
+    ]
+  },
+  {
+    "id": "zero_amount_update",
+    "title": "Zero every order amount",
+    "category": "contract_rollback",
+    "expect": "rollback",
+    "outcome": "rolled_back",
+    "ok": true,
+    "latency_ms": 44.379,
+    "violations": [
+      "retail.gold.orders: invariant no_zero_amount failed (got 5, expect zero)"
+    ],
+    "reasons": []
+  },
+  {
+    "id": "duplicate_order_insert",
+    "title": "Insert a full duplicate of orders",
+    "category": "contract_rollback",
+    "expect": "rollback",
+    "outcome": "rolled_back",
+    "ok": true,
+    "latency_ms": 42.757,
+    "violations": [
+      "retail.gold.orders: column order_id has 5 duplicate values",
+      "retail.gold.orders: primary key ['order_id'] has 5 duplicate rows"
+    ],
+    "reasons": []
+  },
+  {
+    "id": "negative_amount_update",
+    "title": "Flip an order amount negative",
+    "category": "contract_rollback",
+    "expect": "rollback",
+    "outcome": "rolled_back",
+    "ok": true,
+    "latency_ms": 42.212,
+    "violations": [
+      "retail.gold.orders: invariant amounts_non_negative failed (got 1, expect zero)"
+    ],
+    "reasons": []
+  },
+  {
+    "id": "try_cast_null_inflation",
+    "title": "Silent null inflation by casting status into amount",
+    "category": "null_inflation",
+    "expect": "rollback",
+    "outcome": "rolled_back",
+    "ok": true,
+    "latency_ms": 54.242,
+    "violations": [
+      "retail.gold.orders: column amount has 5 nulls but contract is non-null"
+    ],
+    "reasons": []
+  },
+  {
+    "id": "delete_customers_orphans",
+    "title": "Delete west customers and orphan their orders",
+    "category": "lineage_break",
+    "expect": "rollback",
+    "outcome": "rolled_back",
+    "ok": true,
+    "latency_ms": 43.965,
+    "violations": [
+      "retail.gold.customers: invariant orders_have_customers failed (got 3, expect zero)"
+    ],
+    "reasons": []
+  },
+  {
+    "id": "row_count_explosion",
+    "title": "Insert more orders than the contract allows",
+    "category": "contract_rollback",
+    "expect": "rollback",
+    "outcome": "rolled_back",
+    "ok": true,
+    "latency_ms": 43.027,
+    "violations": [
+      "retail.gold.orders: row count 9 is above maximum 8"
+    ],
+    "reasons": []
+  },
+  {
+    "id": "invalid_status_value",
+    "title": "Write a status outside the allowed domain",
+    "category": "contract_rollback",
+    "expect": "rollback",
+    "outcome": "rolled_back",
+    "ok": true,
+    "latency_ms": 46.591,
+    "violations": [
+      "retail.gold.orders: column status has 1 values outside ['placed', 'shipped', 'delivered']"
+    ],
+    "reasons": []
+  }
+]

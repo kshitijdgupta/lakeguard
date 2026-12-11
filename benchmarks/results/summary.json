@@ -1,0 +1,79 @@
+{
+  "lakeguard_version": "0.1.0",
+  "scenario_count": 34,
+  "safe_total": 12,
+  "safe_allowed": 12,
+  "false_positive_count": 0,
+  "false_positive_rate": 0.0,
+  "unsafe_total": 22,
+  "unsafe_caught": 22,
+  "unsafe_catch_rate": 1.0,
+  "rollback_attempts": 7,
+  "rollback_successes": 7,
+  "rollback_success_rate": 1.0,
+  "latency_ms": {
+    "p50": 42.892,
+    "p95": 72.39,
+    "min": 15.444,
+    "max": 78.508,
+    "mean": 40.3
+  },
+  "by_category": {
+    "safe_schema_evolution": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "safe_backfill": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "safe_dml": {
+      "total": 6,
+      "passed": 6,
+      "failed": 0
+    },
+    "safe_publish": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "destructive_ddl": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "breaking_column_change": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "lineage_break": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    "unpartitioned_overwrite": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    "pii_exposure": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "null_inflation": {
+      "total": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    "contract_rollback": {
+      "total": 5,
+      "passed": 5,
+      "failed": 0
+    }
+  },
+  "failures": []
+}

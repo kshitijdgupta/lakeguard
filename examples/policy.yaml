@@ -1,0 +1,8 @@
+max_blast_score: 50
+block_destructive_ddl: true
+block_unpartitioned_overwrite: true
+block_column_removals: true
+block_pii_exposure: true
+enable_sandbox: true
+enable_rollback: true
+mlflow_tracing: false

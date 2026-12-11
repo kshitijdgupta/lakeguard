@@ -1,0 +1,74 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lakeguard"
+version = "0.1.0"
+description = "Safe agentic data engineering harness for Databricks and Delta Lake"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Kshitij D Gupta" }]
+keywords = [
+    "databricks",
+    "delta-lake",
+    "unity-catalog",
+    "data-contracts",
+    "agent-safety",
+    "sql",
+    "pyspark",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Database",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+    "duckdb>=1.1.0",
+    "pydantic>=2.6",
+    "pyyaml>=6.0",
+    "sqlglot>=25.0.0",
+]
+
+[project.optional-dependencies]
+mlflow = ["mlflow>=2.16"]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+lakeguard = "lakeguard.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/kshitijdgupta/lakeguard"
+Repository = "https://github.com/kshitijdgupta/lakeguard"
+Issues = "https://github.com/kshitijdgupta/lakeguard/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+lakeguard = ["py.typed"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"databricks/**/*.py" = ["E402", "F821"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
