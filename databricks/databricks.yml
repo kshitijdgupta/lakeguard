@@ -1,0 +1,39 @@
+# LakeGuard bundle for a serverless Unity Catalog demo.
+# Deploy from this directory:
+#   databricks bundle validate -t dev
+#   databricks bundle deploy -t dev
+#   databricks bundle run lakeguard_guarded_pipeline -t dev
+#
+# STANDARD performance: this is an on-demand demo, not a latency SLA.
+# Raise environment_version if the workspace offers a newer serverless environment.
+
+bundle:
+  name: lakeguard
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    description: Unity Catalog catalog for the synthetic retail tables.
+    default: main
+  schema:
+    description: Schema that holds the lakeguard demo tables.
+    default: lakeguard_demo
+  sandbox_schema:
+    description: Schema used as the dry-run sandbox.
+    default: lakeguard_sandbox
+  lakeguard_dependency:
+    description: >
+      Package installed on the serverless environment.
+      Use the PyPI pin, or a workspace wheel path before the package is published.
+    default: lakeguard==0.1.0
+
+targets:
+  dev:
+    default: true
+    mode: development
+  prod:
+    mode: production
+    workspace:
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}

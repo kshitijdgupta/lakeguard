@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="title desc">
+  <title id="title">LakeGuard architecture</title>
+  <desc id="desc">Agent SQL and PySpark pass through five guardrails before a write reaches the local engine or Databricks Delta Lake.</desc>
+  <defs>
+    <filter id="shadow" x="-8%" y="-8%" width="116%" height="120%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="680" fill="#f8fafc"/>
+  <rect width="1200" height="78" fill="#0f172a"/>
+  <text x="36" y="36" fill="#f8fafc" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="26" font-weight="700">LakeGuard architecture</text>
+  <text x="36" y="60" fill="#cbd5e1" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">Five guardrails between an agent proposal and the lakehouse</text>
+
+  <g filter="url(#shadow)">
+    <rect x="32" y="110" width="240" height="470" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+  </g>
+  <text x="52" y="146" fill="#0f172a" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700">Agent proposal</text>
+  <text x="52" y="168" fill="#475569" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">What the agent wants to run</text>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#1e293b">
+    <rect x="52" y="196" width="200" height="64" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="70" y="224" font-weight="650">SQL</text>
+    <text x="70" y="244" fill="#475569" font-size="12">DDL, DML, and views</text>
+    <rect x="52" y="276" width="200" height="64" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="70" y="304" font-weight="650">PySpark</text>
+    <text x="70" y="324" fill="#475569" font-size="12">spark.sql and saveAsTable</text>
+    <rect x="52" y="356" width="200" height="64" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="70" y="384" font-weight="650">Intent</text>
+    <text x="70" y="404" fill="#475569" font-size="12">Why the agent is writing</text>
+  </g>
+  <text x="52" y="500" fill="#64748b" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Checked before any target write</text>
+
+  <g filter="url(#shadow)">
+    <rect x="328" y="110" width="250" height="470" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+  </g>
+  <text x="348" y="146" fill="#0f172a" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700">LakeGuard harness</text>
+  <text x="348" y="168" fill="#475569" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">Python SDK and CLI</text>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" fill="#1e293b">
+    <rect x="348" y="196" width="210" height="52" rx="10" fill="#f0fdfa" stroke="#99f6e4"/>
+    <text x="366" y="228">LakeGuard.check / run</text>
+    <rect x="348" y="262" width="210" height="52" rx="10" fill="#f0fdfa" stroke="#99f6e4"/>
+    <text x="366" y="294">lakeguard CLI</text>
+    <rect x="348" y="328" width="210" height="52" rx="10" fill="#f0fdfa" stroke="#99f6e4"/>
+    <text x="366" y="360">GuardrailPolicy</text>
+    <rect x="348" y="394" width="210" height="52" rx="10" fill="#f0fdfa" stroke="#99f6e4"/>
+    <text x="366" y="426">@guarded_pipeline</text>
+  </g>
+  <text x="348" y="500" fill="#64748b" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12">Same path for local and Databricks</text>
+
+  <g filter="url(#shadow)">
+    <rect x="634" y="110" width="280" height="470" rx="14" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+  </g>
+  <text x="654" y="146" fill="#1e3a8a" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700">Five guardrails</text>
+  <text x="654" y="168" fill="#475569" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">Each one records a verdict</text>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1e293b">
+    <rect x="654" y="190" width="240" height="58" rx="10" fill="#eef2ff" stroke="#c7d2fe"/>
+    <circle cx="678" cy="219" r="12" fill="#1d4ed8"/>
+    <text x="678" y="223" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">1</text>
+    <text x="700" y="216" font-weight="650">Schema contracts</text>
+    <text x="700" y="234" fill="#475569" font-size="11">Columns, nulls, keys, drift</text>
+
+    <rect x="654" y="258" width="240" height="58" rx="10" fill="#eef2ff" stroke="#c7d2fe"/>
+    <circle cx="678" cy="287" r="12" fill="#1d4ed8"/>
+    <text x="678" y="291" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">2</text>
+    <text x="700" y="284" font-weight="650">Sandbox dry run</text>
+    <text x="700" y="302" fill="#475569" font-size="11">Local clone or UC schema</text>
+
+    <rect x="654" y="326" width="240" height="58" rx="10" fill="#eef2ff" stroke="#c7d2fe"/>
+    <circle cx="678" cy="355" r="12" fill="#1d4ed8"/>
+    <text x="678" y="359" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">3</text>
+    <text x="700" y="352" font-weight="650">Blast radius</text>
+    <text x="700" y="370" fill="#475569" font-size="11">sqlglot AST and lineage</text>
+
+    <rect x="654" y="394" width="240" height="58" rx="10" fill="#eef2ff" stroke="#c7d2fe"/>
+    <circle cx="678" cy="423" r="12" fill="#1d4ed8"/>
+    <text x="678" y="427" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">4</text>
+    <text x="700" y="420" font-weight="650">Time-travel rollback</text>
+    <text x="700" y="438" fill="#475569" font-size="11">Snapshot, then RESTORE</text>
+
+    <rect x="654" y="462" width="240" height="58" rx="10" fill="#eef2ff" stroke="#c7d2fe"/>
+    <circle cx="678" cy="491" r="12" fill="#1d4ed8"/>
+    <text x="678" y="495" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">5</text>
+    <text x="700" y="488" font-weight="650">Audit trail</text>
+    <text x="700" y="506" fill="#475569" font-size="11">JSONL, Markdown, MLflow</text>
+  </g>
+
+  <g filter="url(#shadow)">
+    <rect x="960" y="110" width="208" height="470" rx="14" fill="#ffffff" stroke="#cbd5e1"/>
+  </g>
+  <text x="978" y="146" fill="#0f172a" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="16" font-weight="700">Lakehouse</text>
+  <text x="978" y="168" fill="#475569" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">Where the write lands</text>
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" fill="#1e293b">
+    <rect x="978" y="196" width="172" height="70" rx="10" fill="#fff7ed" stroke="#fed7aa"/>
+    <text x="992" y="224" font-weight="650">Local engine</text>
+    <text x="992" y="244" fill="#475569" font-size="12">DuckDB plus snapshots</text>
+    <rect x="978" y="280" width="172" height="70" rx="10" fill="#fff7ed" stroke="#fed7aa"/>
+    <text x="992" y="308" font-weight="650">Unity Catalog</text>
+    <text x="992" y="328" fill="#475569" font-size="12">Sandbox schema clone</text>
+    <rect x="978" y="364" width="172" height="70" rx="10" fill="#fff7ed" stroke="#fed7aa"/>
+    <text x="992" y="392" font-weight="650">Delta Lake</text>
+    <text x="992" y="412" fill="#475569" font-size="12">RESTORE TABLE version</text>
+    <rect x="978" y="448" width="172" height="70" rx="10" fill="#fff7ed" stroke="#fed7aa"/>
+    <text x="992" y="476" font-weight="650">MLflow Tracing</text>
+    <text x="992" y="496" fill="#475569" font-size="12">Optional span hook</text>
+  </g>
+
+  <line x1="272" y1="340" x2="322" y2="340" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="578" y1="340" x2="628" y2="340" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="914" y1="340" x2="954" y2="340" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+
+  <text x="36" y="640" fill="#64748b" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">Synthetic retail tables only. The benchmark and unit tests run locally, with no warehouse credentials.</text>
+  <text x="36" y="662" fill="#64748b" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13">On Databricks, the same guardrails emit DEEP CLONE for the sandbox and RESTORE TABLE for rollback.</text>
+</svg>

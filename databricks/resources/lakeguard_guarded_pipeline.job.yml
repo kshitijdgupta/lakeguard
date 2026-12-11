@@ -1,0 +1,28 @@
+resources:
+  jobs:
+    lakeguard_guarded_pipeline:
+      name: lakeguard_guarded_pipeline
+      description: >
+        Run lakeguard against a synthetic retail Delta table on serverless compute.
+        Shows a safe backfill, a blocked DROP, and an automatic time-travel rollback.
+      performance_target: STANDARD
+      max_concurrent_runs: 1
+      tags:
+        project: lakeguard
+        component: guardrail-demo
+        aidevkit_project: ai-dev-kit
+      environments:
+        - environment_key: lakeguard_env
+          spec:
+            environment_version: "4"
+            dependencies:
+              - ${var.lakeguard_dependency}
+      tasks:
+        - task_key: guarded_pipeline
+          environment_key: lakeguard_env
+          notebook_task:
+            notebook_path: ../notebooks/lakeguard_guarded_pipeline.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+              sandbox_schema: ${var.sandbox_schema}

@@ -1,0 +1,4 @@
+edges:
+  - upstream: retail.gold.orders
+    downstream: retail.gold.daily_revenue
+    columns: [order_date, amount]
