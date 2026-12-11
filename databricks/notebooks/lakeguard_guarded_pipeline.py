@@ -8,10 +8,6 @@
 
 # COMMAND ----------
 
-# MAGIC %pip install lakeguard==0.1.0
-
-# COMMAND ----------
-
 dbutils.widgets.text("catalog", "main")
 dbutils.widgets.text("schema", "lakeguard_demo")
 dbutils.widgets.text("sandbox_schema", "lakeguard_sandbox")

@@ -1,8 +1,10 @@
 # LakeGuard bundle for a serverless Unity Catalog demo.
-# Deploy from this directory:
-#   databricks bundle validate -t dev
-#   databricks bundle deploy -t dev
-#   databricks bundle run lakeguard_guarded_pipeline -t dev
+# Deploy from this directory. Pass --profile <profile> for the CLI profile.
+# Databricks Free Edition uses catalog workspace instead of main, so pass
+# --var catalog=workspace:
+#   databricks bundle validate -t dev --profile <profile> --var catalog=workspace
+#   databricks bundle deploy -t dev --profile <profile> --var catalog=workspace
+#   databricks bundle run lakeguard_guarded_pipeline -t dev --profile <profile> --var catalog=workspace
 #
 # STANDARD performance: this is an on-demand demo, not a latency SLA.
 # Raise environment_version if the workspace offers a newer serverless environment.
@@ -26,8 +28,9 @@ variables:
   lakeguard_dependency:
     description: >
       Package installed on the serverless environment.
-      Use the PyPI pin, or a workspace wheel path before the package is published.
-    default: lakeguard==0.1.0
+      Defaults to git main until a PyPI release is available.
+    # Switch back to lakeguard==0.1.0 once published on PyPI, or pass a workspace wheel path.
+    default: "git+https://github.com/kshitijdgupta/lakeguard.git@main"
 
 targets:
   dev:
