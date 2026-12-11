@@ -179,12 +179,12 @@ The bundle in `databricks/` is a serverless job (no cluster block, `performance_
 
 ```bash
 cd databricks
-databricks bundle validate -t dev
-databricks bundle deploy -t dev
-databricks bundle run lakeguard_guarded_pipeline -t dev
+databricks bundle validate -t dev --var catalog=workspace
+databricks bundle deploy -t dev --var catalog=workspace
+databricks bundle run lakeguard_guarded_pipeline -t dev --var catalog=workspace
 ```
 
-Parameters default to catalog `main`, schema `lakeguard_demo`, and sandbox schema `lakeguard_sandbox`. Override them at deploy time. The serverless environment installs `lakeguard==0.1.0`. Before the package is on PyPI, set `lakeguard_dependency` to a workspace wheel path.
+Parameters default to catalog `main`, schema `lakeguard_demo`, and sandbox schema `lakeguard_sandbox`. Databricks Free Edition uses catalog `workspace` instead of `main`, so the commands above pass `--var catalog=workspace`. The serverless environment installs LakeGuard from git main. Once the package is published on PyPI, set `lakeguard_dependency` to `lakeguard==0.1.0`, or pass a workspace wheel path.
 
 ```bash
 databricks bundle deploy -t dev --var="lakeguard_dependency=/Volumes/main/lakeguard_demo/wheels/lakeguard-0.1.0-py3-none-any.whl"
