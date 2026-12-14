@@ -28,8 +28,8 @@ variables:
   lakeguard_dependency:
     description: >
       Package installed on the serverless environment.
-      Defaults to git main until a PyPI release is available.
-    # Switch back to lakeguard==0.1.0 once published on PyPI, or pass a workspace wheel path.
+      Defaults to git main. Published on PyPI as lakeguard-ai==0.1.0.
+    # Published on PyPI as lakeguard-ai==0.1.0. Default stays git main, or pass a workspace wheel path.
     default: "git+https://github.com/kshitijdgupta/lakeguard.git@main"
 
 targets:

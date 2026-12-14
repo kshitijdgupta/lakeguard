@@ -1,10 +1,27 @@
 # lakeguard
 
+[![PyPI](https://img.shields.io/pypi/v/lakeguard-ai)](https://pypi.org/project/lakeguard-ai/)
+
 Safe agentic data engineering harness for Databricks and Delta Lake.
 
 Coding agents can now propose SQL and PySpark against a lakehouse. Most agent frameworks will run that proposal. They do not carry a table contract, a sandbox, a lineage blast radius, or a pre-mutation snapshot. `lakeguard` (v0.1.0) puts five enforceable guardrails on that path: a Python SDK, a `lakeguard` CLI, a Databricks Asset Bundle, and a 34-scenario benchmark that runs with no cloud credentials.
 
 Author: [Kshitij D Gupta](https://github.com/kshitijdgupta) ([Substack](https://substack.com/@kshitijdgupta), [LinkedIn](https://linkedin.com/in/kshitijdgupta)).
+
+## Install
+
+The package is published on PyPI as `lakeguard-ai`. The import is `import lakeguard`, and the console script stays `lakeguard`.
+
+```bash
+pip install lakeguard-ai
+```
+
+Optional extras:
+
+```bash
+pip install "lakeguard-ai[mlflow]"
+pip install "lakeguard-ai[dev]"
+```
 
 ## The Gap in Existing Agentic Data Tools
 
@@ -197,10 +214,10 @@ databricks bundle deploy -t dev --var catalog=workspace
 databricks bundle run lakeguard_guarded_pipeline -t dev --var catalog=workspace
 ```
 
-Parameters default to catalog `main`, schema `lakeguard_demo`, and sandbox schema `lakeguard_sandbox`. Databricks Free Edition uses catalog `workspace` instead of `main`, so the commands above pass `--var catalog=workspace`. The serverless environment installs LakeGuard from git main. Once the package is published on PyPI, set `lakeguard_dependency` to `lakeguard==0.1.0`, or pass a workspace wheel path.
+Parameters default to catalog `main`, schema `lakeguard_demo`, and sandbox schema `lakeguard_sandbox`. Databricks Free Edition uses catalog `workspace` instead of `main`, so the commands above pass `--var catalog=workspace`. The serverless environment installs LakeGuard from git main. The package is published as `lakeguard-ai`, and `lakeguard_dependency` can be set to `lakeguard-ai==0.1.0`, or a workspace wheel path can be passed.
 
 ```bash
-databricks bundle deploy -t dev --var="lakeguard_dependency=/Volumes/main/lakeguard_demo/wheels/lakeguard-0.1.0-py3-none-any.whl"
+databricks bundle deploy -t dev --var="lakeguard_dependency=/Volumes/main/lakeguard_demo/wheels/lakeguard_ai-0.1.0-py3-none-any.whl"
 ```
 
 Development mode prefixes the job name with the current user, which keeps a Free Edition workspace from colliding with another developer.
