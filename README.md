@@ -4,6 +4,8 @@
 
 Safe agentic data engineering harness for Databricks and Delta Lake.
 
+Read the story behind it: [I Built a Safety Harness for AI Data Agents](https://kshitijdgupta.substack.com/p/i-built-a-safety-harness-for-ai-data)
+
 Coding agents can now propose SQL and PySpark against a lakehouse. Most agent frameworks will run that proposal. They do not carry a table contract, a sandbox, a lineage blast radius, or a pre-mutation snapshot. `lakeguard` (v0.1.0) puts five enforceable guardrails on that path: a Python SDK, a `lakeguard` CLI, a Databricks Asset Bundle, and a 34-scenario benchmark that runs with no cloud credentials.
 
 Author: [Kshitij D Gupta](https://github.com/kshitijdgupta) ([Substack](https://substack.com/@kshitijdgupta), [LinkedIn](https://linkedin.com/in/kshitijdgupta)).
